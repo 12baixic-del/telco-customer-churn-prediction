@@ -2,7 +2,7 @@
 
 **Telco Customer Churn Prediction** · [English overview](README.en.md)
 
-仓库名 `telco-customer-churn-prediction`，远程地址待配置。
+GitHub 仓库：[telco-customer-churn-prediction](https://github.com/12baixic-del/telco-customer-churn-prediction)。
 
 在客服触达名额有限时，如何覆盖更多可能流失的客户？本项目用 IBM 电信示例数据量化合同、在网时长和费用与流失的关联，比较四种预测模型，并用触达成本情景和随机试验设计支持留存决策。
 

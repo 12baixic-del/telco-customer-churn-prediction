@@ -1,6 +1,6 @@
 # Telco Customer Churn Prediction
 
-Repository name: `telco-customer-churn-prediction`. Remote URL pending.
+GitHub repository: [telco-customer-churn-prediction](https://github.com/12baixic-del/telco-customer-churn-prediction).
 
 This portfolio project uses the IBM sample dataset to quantify associations with customer churn, estimate churn risk, and evaluate how outreach capacity changes the coverage of at-risk customers.
 
