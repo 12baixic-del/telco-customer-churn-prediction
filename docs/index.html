@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="基于 IBM 示例数据的电信客户流失统计推断、预测建模与留存决策分析。">
+  <title>电信客户流失预测 | Telco Customer Churn Prediction</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <nav aria-label="页面导航">
+    <a class="brand" href="#intro">电信客户流失预测</a>
+    <div><a href="#stats">统计推断</a><a href="#models">模型评估</a><a href="#action">留存决策</a></div>
+    <span class="source">GitHub 待配置</span>
+  </nav>
+</header>
+<main id="intro">
+  <section class="hero" aria-labelledby="title">
+    <p class="subtitle" lang="en">Telco Customer Churn Prediction</p>
+    <h1 id="title">电信客户流失预测</h1>
+    <p class="lead">用 IBM 示例数据识别高流失风险客户，量化合同、费用和在网时长的关联，并评估有限触达预算下的留存策略。</p>
+    <div class="hero-links"><a href="#models">查看模型对比 ↓</a><a href="#stats">查看统计推断 ↓</a></div>
+    <dl class="metrics">
+      <div><dt>客户总数</dt><dd>7,043</dd></div>
+      <div><dt>流失客户</dt><dd>1,869</dd></div>
+      <div><dt>流失率</dt><dd>26.54%</dd><small>95% Wilson CI 25.52%–27.58%</small></div>
+    </dl>
+  </section>
+  <section id="stats">
+    <h2>哪些客户更容易流失？</h2>
+    <p>合同类型与流失存在关联，Pearson χ² = 1184.60，p = 5.86e-258，Cramér’s V = 0.410。月付客户流失比例最高，建议结合网络体验与新客支持排查原因。</p>
+    <figure><a href="assets/01_churn_overview.png"><img src="assets/01_churn_overview.png" alt="客户构成、合同与在网时长" loading="lazy"></a><figcaption>客户构成、合同与在网时长</figcaption></figure>
+    <h3>流失组与留存组的均值差</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Welch 检验表">
+      <table><thead><tr><th scope="col">指标</th><th scope="col">均值差</th><th scope="col">95% CI</th><th scope="col">p 值</th><th scope="col">Cohen’s d</th></tr></thead><tbody><tr><td>tenure</td><td>-19.59</td><td>[-20.69, -18.49]</td><td>1.20e-232</td><td>-0.85</td></tr><tr><td>MonthlyCharges</td><td>+13.18</td><td>[+11.77, +14.58]</td><td>8.59e-73</td><td>+0.45</td></tr></tbody></table>
+    </div>
+    <details><summary>查看分布、效应量和区间图</summary><figure><a href="assets/07_statistical_results.png"><img src="assets/07_statistical_results.png" alt="数值分布、服务与支付方式及关联效应量" loading="lazy"></a><figcaption>数值分布、服务与支付方式及关联效应量</figcaption></figure> <figure><a href="assets/08_welch_intervals.png"><img src="assets/08_welch_intervals.png" alt="流失组与留存组的均值差和 95% 置信区间" loading="lazy"></a><figcaption>流失组与留存组的均值差和 95% 置信区间</figcaption></figure></details>
+  </section>
+  <section id="models">
+    <h2>模型在独立测试集上的表现</h2>
+    <p>分层拆分训练、验证和测试集。训练内 5 折搜索，按验证 AP 选择 <strong>XGBoost</strong>，随后在 1,409 名测试客户上一次性评估。PR-AUC 统一以 Average Precision（AP）计算。</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="模型性能对比表">
+      <table><thead><tr><th scope="col">模型</th><th scope="col">训练 CV AP</th><th scope="col">测试 AP</th><th scope="col">ROC-AUC</th><th scope="col">召回率</th><th scope="col">F1</th><th scope="col">Brier</th></tr></thead><tbody><tr><td>Dummy Baseline</td><td>0.265 ± 0.000</td><td>0.265</td><td>0.500</td><td>0.000</td><td>0.000</td><td>0.195</td></tr><tr><td>Logistic Regression</td><td>0.663 ± 0.044</td><td>0.622</td><td>0.832</td><td>0.660</td><td>0.608</td><td>0.141</td></tr><tr><td>Random Forest</td><td>0.670 ± 0.031</td><td>0.627</td><td>0.833</td><td>0.701</td><td>0.623</td><td>0.141</td></tr><tr><td>XGBoost</td><td>0.675 ± 0.030</td><td>0.647</td><td>0.837</td><td>0.636</td><td>0.603</td><td>0.139</td></tr></tbody></table>
+    </div>
+    <figure><a href="assets/09_model_comparison.png"><img src="assets/09_model_comparison.png" alt="训练交叉验证与测试集 AP" loading="lazy"></a><figcaption>训练交叉验证与测试集 AP</figcaption></figure>
+    <details><summary>查看曲线与混淆矩阵</summary><figure><a href="assets/03_model_evaluation_curves.png"><img src="assets/03_model_evaluation_curves.png" alt="ROC、Precision–Recall 和可靠性曲线" loading="lazy"></a><figcaption>ROC、Precision–Recall 和可靠性曲线</figcaption></figure> <figure><a href="assets/04_confusion_and_topk.png"><img src="assets/04_confusion_and_topk.png" alt="主模型混淆矩阵和触达覆盖率" loading="lazy"></a><figcaption>主模型混淆矩阵和触达覆盖率</figcaption></figure></details>
+  </section>
+  <section id="explain">
+    <h2>模型如何打分？</h2>
+    <p>XGBoost 的 TreeSHAP 在原始 log-odds 尺度分解预测。按平均绝对贡献排序，前三个字段为 Contract (0.645)、tenure (0.450)、InternetService (0.271)。贡献量描述模型使用信息的方式。</p>
+    <figure><a href="assets/10_shap_summary.png"><img src="assets/10_shap_summary.png" alt="XGBoost 原始预测的 TreeSHAP 分布" loading="lazy"></a><figcaption>XGBoost 原始预测的 TreeSHAP 分布</figcaption></figure>
+  </section>
+  <section id="action">
+    <h2>如何分配触达预算？</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="测试集客户风险分层">
+      <table><thead><tr><th scope="col">概率区间</th><th scope="col">测试客户数</th><th scope="col">观测流失率</th></tr></thead><tbody><tr><td>High (&gt;=60%)</td><td>190</td><td>67.9%</td></tr><tr><td>Medium-High (40%-60%)</td><td>218</td><td>48.2%</td></tr><tr><td>Medium-Low (20%-40%)</td><td>266</td><td>33.1%</td></tr><tr><td>Low (&lt;20%)</td><td>735</td><td>7.1%</td></tr></tbody></table>
+    </div>
+    <figure><a href="assets/11_risk_and_threshold.png"><img src="assets/11_risk_and_threshold.png" alt="测试集风险分层与验证集成本情景" loading="lazy"></a><figcaption>测试集风险分层与验证集成本情景</figcaption></figure>
+    <p>假设每次触达成本为 20、每次漏报成本为 80，验证集选出阈值 <strong>0.31</strong>。同一规则在测试集触达 546 人，漏报 85 人。成本为情景参数。</p>
+    <ul><li>用短在网期和高风险名单安排服务回访，记录网络故障、账单疑问和支持需求。</li><li>在高风险池内随机分配试点组与对照组，衡量实际流失差、增量毛利和投诉率。</li><li>上线前做时间外验证，并审查年龄组与性别组的召回、误报和触达差异。</li></ul>
+    <p class="note">样例为横截面数据，缺少事件时间及干预结果。统计关联、风险评分与实际挽留效果需要分别验证。</p>
+  </section>
+</main>
+<footer><a href="#intro">返回顶部 ↑</a></footer>
+</body>
+</html>

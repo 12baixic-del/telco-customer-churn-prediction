@@ -1,0 +1,1167 @@
+{
+  "reference_model": "XGBoost",
+  "disclaimer": "本数据集不包含真实干预成本、客户毛利率与挽回转化率；以下情景模拟基于明确标注的假设参数（额外留存 6 个月、毛利率 60%），仅用于预算敏感性规划与优先级排序参考，不得视为真实商业 ROI。",
+  "risk_tiers": [
+    {
+      "risk_tier": "High (>=60%)",
+      "customers": 190,
+      "share_of_customers": 0.13484740951029098,
+      "actual_churned": 129,
+      "actual_churn_rate": 0.6789473684210526,
+      "share_of_all_churn": 0.3449197860962567,
+      "avg_monthly_charges": 78.25
+    },
+    {
+      "risk_tier": "Medium-High (40%-60%)",
+      "customers": 218,
+      "share_of_customers": 0.1547196593328602,
+      "actual_churned": 105,
+      "actual_churn_rate": 0.481651376146789,
+      "share_of_all_churn": 0.2807486631016043,
+      "avg_monthly_charges": 76.95412844036697
+    },
+    {
+      "risk_tier": "Medium-Low (20%-40%)",
+      "customers": 266,
+      "share_of_customers": 0.18878637331440737,
+      "actual_churned": 88,
+      "actual_churn_rate": 0.3308270676691729,
+      "share_of_all_churn": 0.23529411764705882,
+      "avg_monthly_charges": 69.4907894736842
+    },
+    {
+      "risk_tier": "Low (<20%)",
+      "customers": 735,
+      "share_of_customers": 0.5216465578424414,
+      "actual_churned": 52,
+      "actual_churn_rate": 0.0707482993197279,
+      "share_of_all_churn": 0.13903743315508021,
+      "avg_monthly_charges": 55.546938775510206
+    }
+  ],
+  "scenario_grid": [
+    {
+      "top_pct": 10,
+      "contacted_customers": 141,
+      "captured_churners": 105,
+      "precision_at_k": 0.7446808510638298,
+      "total_contact_cost": 1410.0,
+      "assumed_saved_customers": 15.75,
+      "assumed_gross_saved_value": 4563.971999999999,
+      "assumed_net_benefit": 3153.971999999999,
+      "contact_cost_per_user": 10.0,
+      "assumed_save_rate": 0.15
+    },
+    {
+      "top_pct": 20,
+      "contacted_customers": 282,
+      "captured_churners": 181,
+      "precision_at_k": 0.6418439716312057,
+      "total_contact_cost": 2820.0,
+      "assumed_saved_customers": 27.15,
+      "assumed_gross_saved_value": 7678.503000000001,
+      "assumed_net_benefit": 4858.503000000001,
+      "contact_cost_per_user": 10.0,
+      "assumed_save_rate": 0.15
+    },
+    {
+      "top_pct": 30,
+      "contacted_customers": 423,
+      "captured_churners": 241,
+      "precision_at_k": 0.5697399527186762,
+      "total_contact_cost": 4230.0,
+      "assumed_saved_customers": 36.15,
+      "assumed_gross_saved_value": 10073.807999999997,
+      "assumed_net_benefit": 5843.807999999997,
+      "contact_cost_per_user": 10.0,
+      "assumed_save_rate": 0.15
+    },
+    {
+      "top_pct": 40,
+      "contacted_customers": 564,
+      "captured_churners": 295,
+      "precision_at_k": 0.5230496453900709,
+      "total_contact_cost": 5640.0,
+      "assumed_saved_customers": 44.25,
+      "assumed_gross_saved_value": 12115.953000000003,
+      "assumed_net_benefit": 6475.953000000003,
+      "contact_cost_per_user": 10.0,
+      "assumed_save_rate": 0.15
+    },
+    {
+      "top_pct": 10,
+      "contacted_customers": 141,
+      "captured_churners": 105,
+      "precision_at_k": 0.7446808510638298,
+      "total_contact_cost": 1410.0,
+      "assumed_saved_customers": 26.25,
+      "assumed_gross_saved_value": 7606.619999999999,
+      "assumed_net_benefit": 6196.619999999999,
+      "contact_cost_per_user": 10.0,
+      "assumed_save_rate": 0.25
+    },
+    {
+      "top_pct": 20,
+      "contacted_customers": 282,
+      "captured_churners": 181,
+      "precision_at_k": 0.6418439716312057,
+      "total_contact_cost": 2820.0,
+      "assumed_saved_customers": 45.25,
+      "assumed_gross_saved_value": 12797.505000000001,
+      "assumed_net_benefit": 9977.505000000001,
+      "contact_cost_per_user": 10.0,
+      "assumed_save_rate": 0.25
+    },
+    {
+      "top_pct": 30,
+      "contacted_customers": 423,
+      "captured_churners": 241,
+      "precision_at_k": 0.5697399527186762,
+      "total_contact_cost": 4230.0,
+      "assumed_saved_customers": 60.25,
+      "assumed_gross_saved_value": 16789.679999999997,
+      "assumed_net_benefit": 12559.679999999997,
+      "contact_cost_per_user": 10.0,
+      "assumed_save_rate": 0.25
+    },
+    {
+      "top_pct": 40,
+      "contacted_customers": 564,
+      "captured_churners": 295,
+      "precision_at_k": 0.5230496453900709,
+      "total_contact_cost": 5640.0,
+      "assumed_saved_customers": 73.75,
+      "assumed_gross_saved_value": 20193.255,
+      "assumed_net_benefit": 14553.255000000001,
+      "contact_cost_per_user": 10.0,
+      "assumed_save_rate": 0.25
+    },
+    {
+      "top_pct": 10,
+      "contacted_customers": 141,
+      "captured_churners": 105,
+      "precision_at_k": 0.7446808510638298,
+      "total_contact_cost": 1410.0,
+      "assumed_saved_customers": 36.75,
+      "assumed_gross_saved_value": 10649.267999999998,
+      "assumed_net_benefit": 9239.267999999998,
+      "contact_cost_per_user": 10.0,
+      "assumed_save_rate": 0.35
+    },
+    {
+      "top_pct": 20,
+      "contacted_customers": 282,
+      "captured_churners": 181,
+      "precision_at_k": 0.6418439716312057,
+      "total_contact_cost": 2820.0,
+      "assumed_saved_customers": 63.349999999999994,
+      "assumed_gross_saved_value": 17916.507,
+      "assumed_net_benefit": 15096.507000000001,
+      "contact_cost_per_user": 10.0,
+      "assumed_save_rate": 0.35
+    },
+    {
+      "top_pct": 30,
+      "contacted_customers": 423,
+      "captured_churners": 241,
+      "precision_at_k": 0.5697399527186762,
+      "total_contact_cost": 4230.0,
+      "assumed_saved_customers": 84.35,
+      "assumed_gross_saved_value": 23505.551999999992,
+      "assumed_net_benefit": 19275.551999999992,
+      "contact_cost_per_user": 10.0,
+      "assumed_save_rate": 0.35
+    },
+    {
+      "top_pct": 40,
+      "contacted_customers": 564,
+      "captured_churners": 295,
+      "precision_at_k": 0.5230496453900709,
+      "total_contact_cost": 5640.0,
+      "assumed_saved_customers": 103.25,
+      "assumed_gross_saved_value": 28270.557,
+      "assumed_net_benefit": 22630.557,
+      "contact_cost_per_user": 10.0,
+      "assumed_save_rate": 0.35
+    },
+    {
+      "top_pct": 10,
+      "contacted_customers": 141,
+      "captured_churners": 105,
+      "precision_at_k": 0.7446808510638298,
+      "total_contact_cost": 2820.0,
+      "assumed_saved_customers": 15.75,
+      "assumed_gross_saved_value": 4563.971999999999,
+      "assumed_net_benefit": 1743.9719999999988,
+      "contact_cost_per_user": 20.0,
+      "assumed_save_rate": 0.15
+    },
+    {
+      "top_pct": 20,
+      "contacted_customers": 282,
+      "captured_churners": 181,
+      "precision_at_k": 0.6418439716312057,
+      "total_contact_cost": 5640.0,
+      "assumed_saved_customers": 27.15,
+      "assumed_gross_saved_value": 7678.503000000001,
+      "assumed_net_benefit": 2038.5030000000006,
+      "contact_cost_per_user": 20.0,
+      "assumed_save_rate": 0.15
+    },
+    {
+      "top_pct": 30,
+      "contacted_customers": 423,
+      "captured_churners": 241,
+      "precision_at_k": 0.5697399527186762,
+      "total_contact_cost": 8460.0,
+      "assumed_saved_customers": 36.15,
+      "assumed_gross_saved_value": 10073.807999999997,
+      "assumed_net_benefit": 1613.8079999999973,
+      "contact_cost_per_user": 20.0,
+      "assumed_save_rate": 0.15
+    },
+    {
+      "top_pct": 40,
+      "contacted_customers": 564,
+      "captured_churners": 295,
+      "precision_at_k": 0.5230496453900709,
+      "total_contact_cost": 11280.0,
+      "assumed_saved_customers": 44.25,
+      "assumed_gross_saved_value": 12115.953000000003,
+      "assumed_net_benefit": 835.9530000000032,
+      "contact_cost_per_user": 20.0,
+      "assumed_save_rate": 0.15
+    },
+    {
+      "top_pct": 10,
+      "contacted_customers": 141,
+      "captured_churners": 105,
+      "precision_at_k": 0.7446808510638298,
+      "total_contact_cost": 2820.0,
+      "assumed_saved_customers": 26.25,
+      "assumed_gross_saved_value": 7606.619999999999,
+      "assumed_net_benefit": 4786.619999999999,
+      "contact_cost_per_user": 20.0,
+      "assumed_save_rate": 0.25
+    },
+    {
+      "top_pct": 20,
+      "contacted_customers": 282,
+      "captured_churners": 181,
+      "precision_at_k": 0.6418439716312057,
+      "total_contact_cost": 5640.0,
+      "assumed_saved_customers": 45.25,
+      "assumed_gross_saved_value": 12797.505000000001,
+      "assumed_net_benefit": 7157.505000000001,
+      "contact_cost_per_user": 20.0,
+      "assumed_save_rate": 0.25
+    },
+    {
+      "top_pct": 30,
+      "contacted_customers": 423,
+      "captured_churners": 241,
+      "precision_at_k": 0.5697399527186762,
+      "total_contact_cost": 8460.0,
+      "assumed_saved_customers": 60.25,
+      "assumed_gross_saved_value": 16789.679999999997,
+      "assumed_net_benefit": 8329.679999999997,
+      "contact_cost_per_user": 20.0,
+      "assumed_save_rate": 0.25
+    },
+    {
+      "top_pct": 40,
+      "contacted_customers": 564,
+      "captured_churners": 295,
+      "precision_at_k": 0.5230496453900709,
+      "total_contact_cost": 11280.0,
+      "assumed_saved_customers": 73.75,
+      "assumed_gross_saved_value": 20193.255,
+      "assumed_net_benefit": 8913.255000000001,
+      "contact_cost_per_user": 20.0,
+      "assumed_save_rate": 0.25
+    },
+    {
+      "top_pct": 10,
+      "contacted_customers": 141,
+      "captured_churners": 105,
+      "precision_at_k": 0.7446808510638298,
+      "total_contact_cost": 2820.0,
+      "assumed_saved_customers": 36.75,
+      "assumed_gross_saved_value": 10649.267999999998,
+      "assumed_net_benefit": 7829.267999999998,
+      "contact_cost_per_user": 20.0,
+      "assumed_save_rate": 0.35
+    },
+    {
+      "top_pct": 20,
+      "contacted_customers": 282,
+      "captured_churners": 181,
+      "precision_at_k": 0.6418439716312057,
+      "total_contact_cost": 5640.0,
+      "assumed_saved_customers": 63.349999999999994,
+      "assumed_gross_saved_value": 17916.507,
+      "assumed_net_benefit": 12276.507000000001,
+      "contact_cost_per_user": 20.0,
+      "assumed_save_rate": 0.35
+    },
+    {
+      "top_pct": 30,
+      "contacted_customers": 423,
+      "captured_churners": 241,
+      "precision_at_k": 0.5697399527186762,
+      "total_contact_cost": 8460.0,
+      "assumed_saved_customers": 84.35,
+      "assumed_gross_saved_value": 23505.551999999992,
+      "assumed_net_benefit": 15045.551999999992,
+      "contact_cost_per_user": 20.0,
+      "assumed_save_rate": 0.35
+    },
+    {
+      "top_pct": 40,
+      "contacted_customers": 564,
+      "captured_churners": 295,
+      "precision_at_k": 0.5230496453900709,
+      "total_contact_cost": 11280.0,
+      "assumed_saved_customers": 103.25,
+      "assumed_gross_saved_value": 28270.557,
+      "assumed_net_benefit": 16990.557,
+      "contact_cost_per_user": 20.0,
+      "assumed_save_rate": 0.35
+    },
+    {
+      "top_pct": 10,
+      "contacted_customers": 141,
+      "captured_churners": 105,
+      "precision_at_k": 0.7446808510638298,
+      "total_contact_cost": 4230.0,
+      "assumed_saved_customers": 15.75,
+      "assumed_gross_saved_value": 4563.971999999999,
+      "assumed_net_benefit": 333.97199999999884,
+      "contact_cost_per_user": 30.0,
+      "assumed_save_rate": 0.15
+    },
+    {
+      "top_pct": 20,
+      "contacted_customers": 282,
+      "captured_churners": 181,
+      "precision_at_k": 0.6418439716312057,
+      "total_contact_cost": 8460.0,
+      "assumed_saved_customers": 27.15,
+      "assumed_gross_saved_value": 7678.503000000001,
+      "assumed_net_benefit": -781.4969999999994,
+      "contact_cost_per_user": 30.0,
+      "assumed_save_rate": 0.15
+    },
+    {
+      "top_pct": 30,
+      "contacted_customers": 423,
+      "captured_churners": 241,
+      "precision_at_k": 0.5697399527186762,
+      "total_contact_cost": 12690.0,
+      "assumed_saved_customers": 36.15,
+      "assumed_gross_saved_value": 10073.807999999997,
+      "assumed_net_benefit": -2616.1920000000027,
+      "contact_cost_per_user": 30.0,
+      "assumed_save_rate": 0.15
+    },
+    {
+      "top_pct": 40,
+      "contacted_customers": 564,
+      "captured_churners": 295,
+      "precision_at_k": 0.5230496453900709,
+      "total_contact_cost": 16920.0,
+      "assumed_saved_customers": 44.25,
+      "assumed_gross_saved_value": 12115.953000000003,
+      "assumed_net_benefit": -4804.046999999997,
+      "contact_cost_per_user": 30.0,
+      "assumed_save_rate": 0.15
+    },
+    {
+      "top_pct": 10,
+      "contacted_customers": 141,
+      "captured_churners": 105,
+      "precision_at_k": 0.7446808510638298,
+      "total_contact_cost": 4230.0,
+      "assumed_saved_customers": 26.25,
+      "assumed_gross_saved_value": 7606.619999999999,
+      "assumed_net_benefit": 3376.619999999999,
+      "contact_cost_per_user": 30.0,
+      "assumed_save_rate": 0.25
+    },
+    {
+      "top_pct": 20,
+      "contacted_customers": 282,
+      "captured_churners": 181,
+      "precision_at_k": 0.6418439716312057,
+      "total_contact_cost": 8460.0,
+      "assumed_saved_customers": 45.25,
+      "assumed_gross_saved_value": 12797.505000000001,
+      "assumed_net_benefit": 4337.505000000001,
+      "contact_cost_per_user": 30.0,
+      "assumed_save_rate": 0.25
+    },
+    {
+      "top_pct": 30,
+      "contacted_customers": 423,
+      "captured_churners": 241,
+      "precision_at_k": 0.5697399527186762,
+      "total_contact_cost": 12690.0,
+      "assumed_saved_customers": 60.25,
+      "assumed_gross_saved_value": 16789.679999999997,
+      "assumed_net_benefit": 4099.679999999997,
+      "contact_cost_per_user": 30.0,
+      "assumed_save_rate": 0.25
+    },
+    {
+      "top_pct": 40,
+      "contacted_customers": 564,
+      "captured_churners": 295,
+      "precision_at_k": 0.5230496453900709,
+      "total_contact_cost": 16920.0,
+      "assumed_saved_customers": 73.75,
+      "assumed_gross_saved_value": 20193.255,
+      "assumed_net_benefit": 3273.255000000001,
+      "contact_cost_per_user": 30.0,
+      "assumed_save_rate": 0.25
+    },
+    {
+      "top_pct": 10,
+      "contacted_customers": 141,
+      "captured_churners": 105,
+      "precision_at_k": 0.7446808510638298,
+      "total_contact_cost": 4230.0,
+      "assumed_saved_customers": 36.75,
+      "assumed_gross_saved_value": 10649.267999999998,
+      "assumed_net_benefit": 6419.267999999998,
+      "contact_cost_per_user": 30.0,
+      "assumed_save_rate": 0.35
+    },
+    {
+      "top_pct": 20,
+      "contacted_customers": 282,
+      "captured_churners": 181,
+      "precision_at_k": 0.6418439716312057,
+      "total_contact_cost": 8460.0,
+      "assumed_saved_customers": 63.349999999999994,
+      "assumed_gross_saved_value": 17916.507,
+      "assumed_net_benefit": 9456.507000000001,
+      "contact_cost_per_user": 30.0,
+      "assumed_save_rate": 0.35
+    },
+    {
+      "top_pct": 30,
+      "contacted_customers": 423,
+      "captured_churners": 241,
+      "precision_at_k": 0.5697399527186762,
+      "total_contact_cost": 12690.0,
+      "assumed_saved_customers": 84.35,
+      "assumed_gross_saved_value": 23505.551999999992,
+      "assumed_net_benefit": 10815.551999999992,
+      "contact_cost_per_user": 30.0,
+      "assumed_save_rate": 0.35
+    },
+    {
+      "top_pct": 40,
+      "contacted_customers": 564,
+      "captured_churners": 295,
+      "precision_at_k": 0.5230496453900709,
+      "total_contact_cost": 16920.0,
+      "assumed_saved_customers": 103.25,
+      "assumed_gross_saved_value": 28270.557,
+      "assumed_net_benefit": 11350.557,
+      "contact_cost_per_user": 30.0,
+      "assumed_save_rate": 0.35
+    }
+  ],
+  "ab_test_sample_sizes": [
+    {
+      "target_pool": "模型预测高风险池 (p >= 0.40)",
+      "baseline_churn_rate": 0.5735294117647058,
+      "relative_reduction_target": 0.15,
+      "expected_treatment_rate": 0.48749999999999993,
+      "required_n_per_arm": 528,
+      "required_total_n": 1056
+    },
+    {
+      "target_pool": "模型预测高风险池 (p >= 0.40)",
+      "baseline_churn_rate": 0.5735294117647058,
+      "relative_reduction_target": 0.2,
+      "expected_treatment_rate": 0.4588235294117647,
+      "required_n_per_arm": 297,
+      "required_total_n": 594
+    },
+    {
+      "target_pool": "模型预测高风险池 (p >= 0.40)",
+      "baseline_churn_rate": 0.5735294117647058,
+      "relative_reduction_target": 0.25,
+      "expected_treatment_rate": 0.4301470588235294,
+      "required_n_per_arm": 190,
+      "required_total_n": 380
+    }
+  ],
+  "validation_cost_curve": [
+    {
+      "threshold": 0.0,
+      "contacts": 1409,
+      "missed": 0,
+      "cost": 28180
+    },
+    {
+      "threshold": 0.01,
+      "contacts": 1388,
+      "missed": 0,
+      "cost": 27760
+    },
+    {
+      "threshold": 0.02,
+      "contacts": 1252,
+      "missed": 1,
+      "cost": 25120
+    },
+    {
+      "threshold": 0.03,
+      "contacts": 1177,
+      "missed": 1,
+      "cost": 23620
+    },
+    {
+      "threshold": 0.04,
+      "contacts": 1108,
+      "missed": 1,
+      "cost": 22240
+    },
+    {
+      "threshold": 0.05,
+      "contacts": 1057,
+      "missed": 5,
+      "cost": 21540
+    },
+    {
+      "threshold": 0.06,
+      "contacts": 1007,
+      "missed": 8,
+      "cost": 20780
+    },
+    {
+      "threshold": 0.07,
+      "contacts": 976,
+      "missed": 10,
+      "cost": 20320
+    },
+    {
+      "threshold": 0.08,
+      "contacts": 955,
+      "missed": 12,
+      "cost": 20060
+    },
+    {
+      "threshold": 0.09,
+      "contacts": 923,
+      "missed": 15,
+      "cost": 19660
+    },
+    {
+      "threshold": 0.1,
+      "contacts": 891,
+      "missed": 17,
+      "cost": 19180
+    },
+    {
+      "threshold": 0.11,
+      "contacts": 858,
+      "missed": 20,
+      "cost": 18760
+    },
+    {
+      "threshold": 0.12,
+      "contacts": 832,
+      "missed": 25,
+      "cost": 18640
+    },
+    {
+      "threshold": 0.13,
+      "contacts": 808,
+      "missed": 27,
+      "cost": 18320
+    },
+    {
+      "threshold": 0.14,
+      "contacts": 785,
+      "missed": 30,
+      "cost": 18100
+    },
+    {
+      "threshold": 0.15,
+      "contacts": 770,
+      "missed": 34,
+      "cost": 18120
+    },
+    {
+      "threshold": 0.16,
+      "contacts": 746,
+      "missed": 39,
+      "cost": 18040
+    },
+    {
+      "threshold": 0.17,
+      "contacts": 724,
+      "missed": 43,
+      "cost": 17920
+    },
+    {
+      "threshold": 0.18,
+      "contacts": 704,
+      "missed": 45,
+      "cost": 17680
+    },
+    {
+      "threshold": 0.19,
+      "contacts": 694,
+      "missed": 45,
+      "cost": 17480
+    },
+    {
+      "threshold": 0.2,
+      "contacts": 677,
+      "missed": 51,
+      "cost": 17620
+    },
+    {
+      "threshold": 0.21,
+      "contacts": 664,
+      "missed": 53,
+      "cost": 17520
+    },
+    {
+      "threshold": 0.22,
+      "contacts": 653,
+      "missed": 54,
+      "cost": 17380
+    },
+    {
+      "threshold": 0.23,
+      "contacts": 637,
+      "missed": 57,
+      "cost": 17300
+    },
+    {
+      "threshold": 0.24,
+      "contacts": 627,
+      "missed": 58,
+      "cost": 17180
+    },
+    {
+      "threshold": 0.25,
+      "contacts": 617,
+      "missed": 62,
+      "cost": 17300
+    },
+    {
+      "threshold": 0.26,
+      "contacts": 605,
+      "missed": 66,
+      "cost": 17380
+    },
+    {
+      "threshold": 0.27,
+      "contacts": 592,
+      "missed": 67,
+      "cost": 17200
+    },
+    {
+      "threshold": 0.28,
+      "contacts": 578,
+      "missed": 71,
+      "cost": 17240
+    },
+    {
+      "threshold": 0.29,
+      "contacts": 557,
+      "missed": 75,
+      "cost": 17140
+    },
+    {
+      "threshold": 0.3,
+      "contacts": 544,
+      "missed": 76,
+      "cost": 16960
+    },
+    {
+      "threshold": 0.31,
+      "contacts": 534,
+      "missed": 77,
+      "cost": 16840
+    },
+    {
+      "threshold": 0.32,
+      "contacts": 522,
+      "missed": 81,
+      "cost": 16920
+    },
+    {
+      "threshold": 0.33,
+      "contacts": 505,
+      "missed": 86,
+      "cost": 16980
+    },
+    {
+      "threshold": 0.34,
+      "contacts": 497,
+      "missed": 89,
+      "cost": 17060
+    },
+    {
+      "threshold": 0.35000000000000003,
+      "contacts": 478,
+      "missed": 98,
+      "cost": 17400
+    },
+    {
+      "threshold": 0.36,
+      "contacts": 472,
+      "missed": 99,
+      "cost": 17360
+    },
+    {
+      "threshold": 0.37,
+      "contacts": 462,
+      "missed": 99,
+      "cost": 17160
+    },
+    {
+      "threshold": 0.38,
+      "contacts": 455,
+      "missed": 102,
+      "cost": 17260
+    },
+    {
+      "threshold": 0.39,
+      "contacts": 439,
+      "missed": 106,
+      "cost": 17260
+    },
+    {
+      "threshold": 0.4,
+      "contacts": 420,
+      "missed": 112,
+      "cost": 17360
+    },
+    {
+      "threshold": 0.41000000000000003,
+      "contacts": 409,
+      "missed": 115,
+      "cost": 17380
+    },
+    {
+      "threshold": 0.42,
+      "contacts": 394,
+      "missed": 124,
+      "cost": 17800
+    },
+    {
+      "threshold": 0.43,
+      "contacts": 384,
+      "missed": 129,
+      "cost": 18000
+    },
+    {
+      "threshold": 0.44,
+      "contacts": 376,
+      "missed": 133,
+      "cost": 18160
+    },
+    {
+      "threshold": 0.45,
+      "contacts": 356,
+      "missed": 138,
+      "cost": 18160
+    },
+    {
+      "threshold": 0.46,
+      "contacts": 346,
+      "missed": 145,
+      "cost": 18520
+    },
+    {
+      "threshold": 0.47000000000000003,
+      "contacts": 331,
+      "missed": 154,
+      "cost": 18940
+    },
+    {
+      "threshold": 0.48,
+      "contacts": 316,
+      "missed": 161,
+      "cost": 19200
+    },
+    {
+      "threshold": 0.49,
+      "contacts": 301,
+      "missed": 170,
+      "cost": 19620
+    },
+    {
+      "threshold": 0.5,
+      "contacts": 287,
+      "missed": 177,
+      "cost": 19900
+    },
+    {
+      "threshold": 0.51,
+      "contacts": 268,
+      "missed": 188,
+      "cost": 20400
+    },
+    {
+      "threshold": 0.52,
+      "contacts": 256,
+      "missed": 194,
+      "cost": 20640
+    },
+    {
+      "threshold": 0.53,
+      "contacts": 244,
+      "missed": 198,
+      "cost": 20720
+    },
+    {
+      "threshold": 0.54,
+      "contacts": 236,
+      "missed": 205,
+      "cost": 21120
+    },
+    {
+      "threshold": 0.55,
+      "contacts": 230,
+      "missed": 209,
+      "cost": 21320
+    },
+    {
+      "threshold": 0.56,
+      "contacts": 222,
+      "missed": 213,
+      "cost": 21480
+    },
+    {
+      "threshold": 0.5700000000000001,
+      "contacts": 209,
+      "missed": 218,
+      "cost": 21620
+    },
+    {
+      "threshold": 0.58,
+      "contacts": 195,
+      "missed": 224,
+      "cost": 21820
+    },
+    {
+      "threshold": 0.59,
+      "contacts": 186,
+      "missed": 229,
+      "cost": 22040
+    },
+    {
+      "threshold": 0.6,
+      "contacts": 177,
+      "missed": 235,
+      "cost": 22340
+    },
+    {
+      "threshold": 0.61,
+      "contacts": 163,
+      "missed": 246,
+      "cost": 22940
+    },
+    {
+      "threshold": 0.62,
+      "contacts": 155,
+      "missed": 252,
+      "cost": 23260
+    },
+    {
+      "threshold": 0.63,
+      "contacts": 151,
+      "missed": 255,
+      "cost": 23420
+    },
+    {
+      "threshold": 0.64,
+      "contacts": 144,
+      "missed": 261,
+      "cost": 23760
+    },
+    {
+      "threshold": 0.65,
+      "contacts": 136,
+      "missed": 266,
+      "cost": 24000
+    },
+    {
+      "threshold": 0.66,
+      "contacts": 127,
+      "missed": 272,
+      "cost": 24300
+    },
+    {
+      "threshold": 0.67,
+      "contacts": 120,
+      "missed": 277,
+      "cost": 24560
+    },
+    {
+      "threshold": 0.68,
+      "contacts": 110,
+      "missed": 286,
+      "cost": 25080
+    },
+    {
+      "threshold": 0.6900000000000001,
+      "contacts": 106,
+      "missed": 288,
+      "cost": 25160
+    },
+    {
+      "threshold": 0.7000000000000001,
+      "contacts": 102,
+      "missed": 292,
+      "cost": 25400
+    },
+    {
+      "threshold": 0.71,
+      "contacts": 98,
+      "missed": 295,
+      "cost": 25560
+    },
+    {
+      "threshold": 0.72,
+      "contacts": 90,
+      "missed": 298,
+      "cost": 25640
+    },
+    {
+      "threshold": 0.73,
+      "contacts": 83,
+      "missed": 305,
+      "cost": 26060
+    },
+    {
+      "threshold": 0.74,
+      "contacts": 80,
+      "missed": 307,
+      "cost": 26160
+    },
+    {
+      "threshold": 0.75,
+      "contacts": 70,
+      "missed": 315,
+      "cost": 26600
+    },
+    {
+      "threshold": 0.76,
+      "contacts": 62,
+      "missed": 322,
+      "cost": 27000
+    },
+    {
+      "threshold": 0.77,
+      "contacts": 58,
+      "missed": 326,
+      "cost": 27240
+    },
+    {
+      "threshold": 0.78,
+      "contacts": 53,
+      "missed": 330,
+      "cost": 27460
+    },
+    {
+      "threshold": 0.79,
+      "contacts": 48,
+      "missed": 334,
+      "cost": 27680
+    },
+    {
+      "threshold": 0.8,
+      "contacts": 39,
+      "missed": 342,
+      "cost": 28140
+    },
+    {
+      "threshold": 0.81,
+      "contacts": 29,
+      "missed": 349,
+      "cost": 28500
+    },
+    {
+      "threshold": 0.8200000000000001,
+      "contacts": 26,
+      "missed": 352,
+      "cost": 28680
+    },
+    {
+      "threshold": 0.8300000000000001,
+      "contacts": 20,
+      "missed": 356,
+      "cost": 28880
+    },
+    {
+      "threshold": 0.84,
+      "contacts": 16,
+      "missed": 359,
+      "cost": 29040
+    },
+    {
+      "threshold": 0.85,
+      "contacts": 9,
+      "missed": 366,
+      "cost": 29460
+    },
+    {
+      "threshold": 0.86,
+      "contacts": 6,
+      "missed": 369,
+      "cost": 29640
+    },
+    {
+      "threshold": 0.87,
+      "contacts": 6,
+      "missed": 369,
+      "cost": 29640
+    },
+    {
+      "threshold": 0.88,
+      "contacts": 3,
+      "missed": 372,
+      "cost": 29820
+    },
+    {
+      "threshold": 0.89,
+      "contacts": 2,
+      "missed": 372,
+      "cost": 29800
+    },
+    {
+      "threshold": 0.9,
+      "contacts": 1,
+      "missed": 373,
+      "cost": 29860
+    },
+    {
+      "threshold": 0.91,
+      "contacts": 0,
+      "missed": 374,
+      "cost": 29920
+    },
+    {
+      "threshold": 0.92,
+      "contacts": 0,
+      "missed": 374,
+      "cost": 29920
+    },
+    {
+      "threshold": 0.93,
+      "contacts": 0,
+      "missed": 374,
+      "cost": 29920
+    },
+    {
+      "threshold": 0.9400000000000001,
+      "contacts": 0,
+      "missed": 374,
+      "cost": 29920
+    },
+    {
+      "threshold": 0.9500000000000001,
+      "contacts": 0,
+      "missed": 374,
+      "cost": 29920
+    },
+    {
+      "threshold": 0.96,
+      "contacts": 0,
+      "missed": 374,
+      "cost": 29920
+    },
+    {
+      "threshold": 0.97,
+      "contacts": 0,
+      "missed": 374,
+      "cost": 29920
+    },
+    {
+      "threshold": 0.98,
+      "contacts": 0,
+      "missed": 374,
+      "cost": 29920
+    },
+    {
+      "threshold": 0.99,
+      "contacts": 0,
+      "missed": 374,
+      "cost": 29920
+    },
+    {
+      "threshold": 1.0,
+      "contacts": 0,
+      "missed": 374,
+      "cost": 29920
+    }
+  ],
+  "validation_cost_choice": {
+    "threshold": 0.31,
+    "contacts": 534,
+    "missed": 77,
+    "cost": 16840
+  },
+  "test_cost_at_frozen_threshold": {
+    "contacts": 546,
+    "missed": 85,
+    "cost": 17720
+  },
+  "subgroup_audit": [
+    {
+      "feature": "gender",
+      "group": "Female",
+      "n": 714,
+      "churned": 207,
+      "contact_rate": 0.3137254901960784,
+      "false_positive_rate": 0.1854043392504931,
+      "recall": 0.6280193236714976,
+      "precision": 0.5803571428571429,
+      "brier": 0.15105533599853516
+    },
+    {
+      "feature": "gender",
+      "group": "Male",
+      "n": 695,
+      "churned": 167,
+      "contact_rate": 0.2762589928057554,
+      "false_positive_rate": 0.1590909090909091,
+      "recall": 0.6467065868263473,
+      "precision": 0.5625,
+      "brier": 0.12633821368217468
+    },
+    {
+      "feature": "SeniorCitizen",
+      "group": "No",
+      "n": 1170,
+      "churned": 272,
+      "contact_rate": 0.24786324786324787,
+      "false_positive_rate": 0.1403118040089087,
+      "recall": 0.6029411764705882,
+      "precision": 0.5655172413793104,
+      "brier": 0.1261351853609085
+    },
+    {
+      "feature": "SeniorCitizen",
+      "group": "Yes",
+      "n": 239,
+      "churned": 102,
+      "contact_rate": 0.5271966527196653,
+      "false_positive_rate": 0.3795620437956204,
+      "recall": 0.7254901960784313,
+      "precision": 0.5873015873015873,
+      "brier": 0.20117318630218506
+    }
+  ]
+}

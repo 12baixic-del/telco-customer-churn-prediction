@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="基于 IBM 示例数据的电信客户流失统计推断、预测建模与留存决策分析。">
+  <title>电信客户流失预测 | Telco Customer Churn Prediction</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <nav aria-label="页面导航">
+    <a class="brand" href="#intro">电信客户流失预测</a>
+    <div><a href="#stats">统计推断</a><a href="#models">模型评估</a><a href="#action">留存决策</a></div>
+    <span class="source">GitHub 待配置</span>
+  </nav>
+</header>
+<main id="intro">
+  <section class="hero" aria-labelledby="title">
+    <p class="subtitle" lang="en">Telco Customer Churn Prediction</p>
+    <h1 id="title">电信客户流失预测</h1>
+    <p class="lead">用 IBM 示例数据识别高流失风险客户，量化合同、费用和在网时长的关联，并评估有限触达预算下的留存策略。</p>
+    <div class="hero-links"><a href="#models">查看模型对比 ↓</a><a href="#stats">查看统计推断 ↓</a></div>
+    <dl class="metrics">
+      <div><dt>客户总数</dt><dd>$customers</dd></div>
+      <div><dt>流失客户</dt><dd>$churned</dd></div>
+      <div><dt>流失率</dt><dd>$rate</dd><small>95% Wilson CI $rate_ci</small></div>
+    </dl>
+  </section>
+  <section id="stats">
+    <h2>哪些客户更容易流失？</h2>
+    <p>合同类型与流失存在关联，Pearson χ² = $chi2，p = $chi2_p，Cramér’s V = $cramers。月付客户流失比例最高，建议结合网络体验与新客支持排查原因。</p>
+    $chart1
+    <h3>流失组与留存组的均值差</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Welch 检验表">
+      <table><thead><tr><th scope="col">指标</th><th scope="col">均值差</th><th scope="col">95% CI</th><th scope="col">p 值</th><th scope="col">Cohen’s d</th></tr></thead><tbody>$welch</tbody></table>
+    </div>
+    <details><summary>查看分布、效应量和区间图</summary>$chart2 $chart3</details>
+  </section>
+  <section id="models">
+    <h2>模型在独立测试集上的表现</h2>
+    <p>分层拆分训练、验证和测试集。训练内 5 折搜索，按验证 AP 选择 <strong>$selected</strong>，随后在 $tests 名测试客户上一次性评估。PR-AUC 统一以 Average Precision（AP）计算。</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="模型性能对比表">
+      <table><thead><tr><th scope="col">模型</th><th scope="col">训练 CV AP</th><th scope="col">测试 AP</th><th scope="col">ROC-AUC</th><th scope="col">召回率</th><th scope="col">F1</th><th scope="col">Brier</th></tr></thead><tbody>$models</tbody></table>
+    </div>
+    $chart4
+    <details><summary>查看曲线与混淆矩阵</summary>$chart5 $chart6</details>
+  </section>
+  <section id="explain">
+    <h2>模型如何打分？</h2>
+    <p>XGBoost 的 TreeSHAP 在原始 log-odds 尺度分解预测。按平均绝对贡献排序，前三个字段为 $drivers。贡献量描述模型使用信息的方式。</p>
+    $chart7
+  </section>
+  <section id="action">
+    <h2>如何分配触达预算？</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="测试集客户风险分层">
+      <table><thead><tr><th scope="col">概率区间</th><th scope="col">测试客户数</th><th scope="col">观测流失率</th></tr></thead><tbody>$tiers</tbody></table>
+    </div>
+    $chart8
+    <p>假设每次触达成本为 20、每次漏报成本为 80，验证集选出阈值 <strong>$cost_threshold</strong>。同一规则在测试集触达 $test_contacts 人，漏报 $test_missed 人。成本为情景参数。</p>
+    <ul><li>用短在网期和高风险名单安排服务回访，记录网络故障、账单疑问和支持需求。</li><li>在高风险池内随机分配试点组与对照组，衡量实际流失差、增量毛利和投诉率。</li><li>上线前做时间外验证，并审查年龄组与性别组的召回、误报和触达差异。</li></ul>
+    <p class="note">样例为横截面数据，缺少事件时间及干预结果。统计关联、风险评分与实际挽留效果需要分别验证。</p>
+  </section>
+</main>
+<footer><a href="#intro">返回顶部 ↑</a></footer>
+</body>
+</html>
