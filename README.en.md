@@ -1,16 +1,25 @@
 # Telco Customer Churn Prediction
 
-GitHub repository: [telco-customer-churn-prediction](https://github.com/12baixic-del/telco-customer-churn-prediction).
+[中文说明](README.md) · [Live demo](https://12baixic-del.github.io/telco-customer-churn-prediction/)
 
-This portfolio project uses the IBM sample dataset to quantify associations with customer churn, estimate churn risk, and evaluate how outreach capacity changes the coverage of at-risk customers.
+If a support team can contact only one in five customers, how many customers who will churn can it reach? I used IBM's sample dataset to compare four ways to rank customer risk. I also checked which customer groups had higher observed churn and set out how to test an outreach policy.
 
-The workflow covers data quality, independent SQLite summaries, Pearson’s chi-square with Cramér’s V, Welch’s t-tests with confidence intervals, Mann–Whitney U, and a separate adjusted logistic model for odds ratios. Predictive candidates include a class-prior baseline, logistic regression, random forest, and XGBoost. A stratified 60/20/20 split and seed 42 define training, validation, and test data. Five-fold training CV tunes models by Average Precision (AP). Validation determines the model, probability calibration, and thresholds. The test set estimates performance under those frozen choices.
+## What the held-out test showed
 
-See the [measured results](reports/model_comparison.csv), [methodology and inference](MODEL_REPORT.md), [business recommendations](BUSINESS_REPORT.md), and [dataset dictionary](DATA_DICTIONARY.md). Model explanations include adjusted odds ratios, permutation importance and TreeSHAP for raw XGBoost predictions. Business costs and retention outcomes are illustrative. The sample lacks timestamps suitable for a prospective test and contains no intervention outcomes.
+- **XGBoost achieved an average precision (AP) of 0.6470**, compared with 0.6272 for random forest and 0.6224 for logistic regression. Churn accounted for 26.54% of the sample. AP measures how well a ranking concentrates positive cases near the top, where the team would start calling.
+- Contacting the 282 highest-scored customers in the test set would cover **48.4%** of observed churn cases, a lift of **2.42** against random selection.
+
+[Model results](reports/model_comparison.csv) · [Model and statistical report](MODEL_REPORT.md)
+
+## Choices that affect the result
+
+I kept a stratified 60/20/20 split. Five-fold cross-validation within the training split tuned the models by AP. I used the validation split to choose the model, calibration and thresholds, then evaluated those choices on the test split. The statistical analysis reports effect sizes and uncertainty separately from the prediction task.
+
+The sample lacks usable dates for testing on a later period, and it records no outreach outcomes. A retention pilot would need a control group to estimate how many customers the calls actually retain. The [business report](BUSINESS_REPORT.md) treats costs and returns as scenario assumptions.
 
 ## Reproduce locally
 
-For full reproduction, review the source terms, download the CSV from the [IBM sample data page](https://github.com/IBM/telco-customer-churn-on-icp4d/blob/master/data/Telco-Customer-Churn.csv), and save it to `data/raw/Telco-Customer-Churn.csv`. Verify the normalized SHA-256 using the [data dictionary instructions](DATA_DICTIONARY.md#获取和校验数据). Then run these commands from the repository root in an activated Python 3.13 virtual environment:
+Use an activated Python 3.13 virtual environment. To rerun the pipeline, obtain the CSV from IBM under the applicable terms, save it as `data/raw/Telco-Customer-Churn.csv`, and verify its normalized SHA-256. [IBM sample data](https://github.com/IBM/telco-customer-churn-on-icp4d/blob/master/data/Telco-Customer-Churn.csv) · [Data dictionary and verification](DATA_DICTIONARY.md#获取和校验数据)
 
 ```bash
 python -m pip install -r requirements.txt
@@ -20,4 +29,8 @@ python -m unittest discover -s tests -v
 python -m http.server 8765 --bind 127.0.0.1 --directory docs
 ```
 
-Open [the local project site](http://127.0.0.1:8765/). The portfolio snapshot contains aggregate results and figures. The source and cleaned row-level CSVs are local inputs and outputs. The site and saved notebook outputs can be viewed directly. Without the local CSV, the test suite skips five dataset-dependent tests.
+Open [the local project site](http://127.0.0.1:8765/). The repository includes aggregate results and figures. The source and cleaned row-level CSVs remain local. The test suite skips five dataset-dependent tests when the CSV is absent.
+
+## License
+
+The [MIT license](LICENSE) applies to project code eligible for MIT licensing. The source data is subject to its own terms. [Data source and terms](DATA_DICTIONARY.md)
